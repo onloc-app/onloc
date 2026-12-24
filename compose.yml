@@ -1,10 +1,10 @@
 services:
   # API service (Express)
   api:
-    image: ghcr.io/onloc-app/onloc-api:beta
+    image: ghcr.io/onloc-app/onloc-api:latest
     container_name: onloc-api
     environment:
-      - DATABASE_URL=postgresql://onloc:onloc@db:5432/onloc?schema=public
+      - DATABASE_URL=postgresql://onloc:${DB_PASSWORD}@db:5432/onloc?schema=public
       - PORT=4000
     healthcheck:
       test:
@@ -23,7 +23,7 @@ services:
 
   # UI service (React)
   ui:
-    image: ghcr.io/onloc-app/onloc-ui:beta
+    image: ghcr.io/onloc-app/onloc-ui:latest
     container_name: onloc-ui
     environment:
       - PORT=3000
@@ -46,7 +46,7 @@ services:
     environment:
       POSTGRES_DB: onloc
       POSTGRES_USER: onloc
-      POSTGRES_PASSWORD: onloc
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - ./data:/var/lib/postgresql/data:Z
     healthcheck:
